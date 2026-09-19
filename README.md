@@ -131,8 +131,13 @@ of each.
 
 `build_annoy.py` does not seed Annoy's tree construction, so `passages.ann` is
 not byte-reproducible; the evaluated artifact is distributed and hash-pinned
-instead. Every other stage is deterministic: chunking, FTS5 and BM25, the
-cross-encoder, routing and the evidence gate.
+instead. Chunking, routing, the cross-encoder and the evidence gate are
+deterministic given identical inputs and environment. FTS5/BM25 is not claimed
+to have unconditional cross-execution candidate-order identity: a later
+admission-control evaluation observed four candidate-order discrepancies
+localized to the BM25 generator. Their root cause was not established; the paper
+reports the full-population result together with an exact-candidate sensitivity
+analysis.
 
 `manifests/requirements-system.txt` lists the seven packages the twelve modules
 import. `requirements-frozen.txt` is the full transitive closure at the exact
