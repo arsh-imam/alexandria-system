@@ -1,4 +1,6 @@
-# Evaluation
+# Earlier system evaluation
+
+For the paper comparing the hybrid and native-only configurations, use the [paired-study numerical analysis](../paper/README.md). The records and commands below belong to the earlier evaluation and use different question sets and protocols.
 
 Every per-query record behind the reported results: 44,765 scored generations
 and 16,260 LLM-judge decisions across 98 files.

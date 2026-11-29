@@ -10,7 +10,11 @@ query. The remaining six contributed passages to the **2,028,337-passage**
 pre-built index but are not opened by the deep retriever. Normal operation has no
 network dependency after provisioning.
 
-This repository is the **frozen system as evaluated**. The twelve modules in
+## Reproduce the paired hybrid versus native-only paper
+
+[Reviewer guide and numerical data](paper/README.md) · From the clone, run **`python3 paper/reproduce.py`**. This recalculates the primary benchmark, storage and timing comparisons on an ordinary computer. No models, archives, API keys or Pi are needed. Use the installer below only to run the shipped assistant itself.
+
+The runtime in this repository is the **frozen system implementation**. The twelve modules in
 `src/` are byte-identical to the ones under test; `manifests/code_hashes.tsv`
 records their SHA-256 and gate G0 verifies them.
 
@@ -106,13 +110,14 @@ reports as unavailable and the gate still passes on its primary measurement.
 | `manifests/` | hashes, environment locks, corpus and ZIM provenance |
 | `install.py` | reviewer installer |
 | `tools/setup_paths.sh` | bind-mount helper, used when /media is not writable |
-| `evaluation/` | every per-query record, the statistics, and `RESULTS.md` |
+| `paper/` | reproduce the paired hybrid versus native-only paper |
+| `evaluation/` | earlier system evaluation: per-query records, statistics, and `RESULTS.md` |
 
-## Evaluation
+## Earlier system evaluation
 
-`evaluation/RESULTS.md` holds every reported figure, generated from 44,765
+`evaluation/RESULTS.md` holds the figures for the earlier system evaluation, generated from 44,765
 per-query records rather than written by hand. `evaluation/README.md` describes
-what can be re-checked and how, from reading the tables to re-running individual
+what can be re-checked and how for those earlier studies, from reading the tables to re-running individual
 generations through the installed system.
 
 ## Notes on reproduction
@@ -135,7 +140,7 @@ instead. Chunking, routing, the cross-encoder and the evidence gate are
 deterministic given identical inputs and environment. FTS5/BM25 is not claimed
 to have unconditional cross-execution candidate-order identity: a later
 admission-control evaluation observed four candidate-order discrepancies
-localized to the BM25 generator. Their root cause was not established; the paper
+localized to the BM25 generator. Their root cause was not established; the earlier evaluation
 reports the full-population result together with an exact-candidate sensitivity
 analysis.
 
