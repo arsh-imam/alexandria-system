@@ -41,6 +41,26 @@ def main():
         print("Source inspection only. Device, generation inputs and model outputs were not tested.")
         return
     check(args.inputs, inputs, "generation input")
+    if args.study in ("both", "deployment"):
+        manifest = json.loads((args.inputs / "EXT08_GENERATION_MANIFEST_AUTHORIZED_V2E.json").read_text(encoding="utf-8"))
+        seed_file = args.inputs / manifest["execution"]["seed_assignment_file"]
+        question_file = args.inputs / "ext_unused_validation_preflight/EXT07_UNUSED_400.jsonl"
+        def json_rows(path):
+            return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        qids = [r["qid"] for r in json_rows(question_file)]
+        schedule = json_rows(seed_file)
+        if len(qids) != 400 or len(set(qids)) != 400 or [r["qid"] for r in schedule] != qids:
+            raise SystemExit("Seed schedule disagrees with the frozen question order.")
+        count = 0
+        for row in schedule:
+            for rep in ("R1", "R2", "R3"):
+                key = "|".join(("alexandria-seed-v3", manifest["protocol_id"], row["qid"], rep, "final_answer"))
+                digest8 = hashlib.blake2b(key.encode("utf-8"), digest_size=8).digest()
+                expected = 1 + int.from_bytes(digest8, "big") % (2**32 - 2)
+                if row[rep] != expected:
+                    raise SystemExit("A scheduled final-answer seed disagrees with its derivation.")
+                count += 1
+        print(f"Recalculated {count} scheduled final-answer seeds in the original question order.")
     if not args.stage:
         print("Inputs checked. No files copied or generations run.")
         return
