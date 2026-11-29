@@ -1,0 +1,187 @@
+{
+  "sources": [
+    {
+      "path": "evaluation/common.py",
+      "sha256": "cd7007585dd2ceaeb96c5d1270823e5d600b9ee1911ec3a790ae8f6a5b5e14fd",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/audit_ext08_generation_integrity_v2e.py",
+      "sha256": "d6aa68448be6561256df51719f4d258de2f0f1c0e83dfc7893c73cc38c785fd1",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/native_only_model_engine_ext08_v2.py",
+      "sha256": "569d9784f5200462ca69af6675d20f727dd088af58708261fe0046e230662ea3",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/native_only_namespace_ext08_v2b.py",
+      "sha256": "e814f519f02935d66eeafabd81f4926132872b2fea595926749431ed3f2492b0",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/native_only_retriever_ext08_v2.py",
+      "sha256": "5f3a9f484678ad56557783faf85c217d872898e9aa4355e467ea3f3d28c453f1",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/replication_observer.py",
+      "sha256": "0e78ce3f7403561c54bd51caedc082e3dde6b907d4eb29eea76b5a0961c101e3",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/run_ext07_validation.py",
+      "sha256": "e9114b1149bc161a809993baacd91096cebb293274cb8a5c9712ff1d168f1d4d",
+      "studies": [
+        "ablation"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/run_ext07_validation_plan.py",
+      "sha256": "6133b7273bd5d3b30cdc55207266c6c5e27c94e97bf303fef2e89af1cbab1946",
+      "studies": [
+        "ablation"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/run_ext08_generation_plan_v2e.py",
+      "sha256": "34551ecb50cab3781349769ac9ef6f0acce28bba40c5ae3a1ba5aac79bf37b67",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/run_ext08_native_comparison_v2e.py",
+      "sha256": "d2606064e004715333e143a69723064e9550e0f89af67ca2608d946c7ee9ec1a",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "paper/replay/harness/seed_control_v3.py",
+      "sha256": "3c5d85212ae89e754dc5ccbcee12b85d31f31d8ea33296e97c8dc1f00dfe4ce9",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "src/archive_registry.py",
+      "sha256": "e91a2e8132e17c8b846af198c121474b68c2d3d02caad5cec382a475f97f2fce",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "src/deliberate.py",
+      "sha256": "3a8825117242d1ee54c1f76066ffccd1c7cd81d5b8cbc8d206cc1d8c09ae7c2b",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "src/model_engine.py",
+      "sha256": "428d67d6b3a3978a00015e0b83bf5a4bde96ce8f14b9f632e02d2a004af82e03",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "src/retriever.py",
+      "sha256": "d7e8c0752687658c2a76df733bfa1f4f415f8d1694d4aefca47bcc9d9e3f48e2",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "src/router.py",
+      "sha256": "2281c97e323b1ee1ee24a192a829d020995b08f22193a1d34b5c5e2123c0005d",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    }
+  ],
+  "generation_inputs": [
+    {
+      "path": "EXT07_GENERATION_MANIFEST_AUTHORIZED.json",
+      "sha256": "97c184f2696fbb1b30350e4c5fff5b3314c7dca513612a8b99bce47d03b8e411",
+      "studies": [
+        "ablation"
+      ]
+    },
+    {
+      "path": "EXT08_GENERATION_MANIFEST_AUTHORIZED_V2E.json",
+      "sha256": "7d53838c35364c60bcf5bbc094b1c37544469694f546d858fb4c873efe5ffe14",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "ext_unused_validation_preflight/EXT07-UNUSED-EXTERNAL-VALIDATION-V1_PROTOCOL.md",
+      "sha256": "397bef3a6b8b18435835155c6bb74cf5a3eb491a116bb23be7f5bb56ae4eee3e",
+      "studies": [
+        "ablation"
+      ]
+    },
+    {
+      "path": "ext08_native_only_preflight_v2/EXT08_PROTOCOL.md",
+      "sha256": "591af0985bfb4236ca783d9b8ad1dffc46d198c7e1f2f63f7535076ab949da4f",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "ext_unused_validation_preflight/EXT07_UNUSED_400.jsonl",
+      "sha256": "bf197122d3f81bef71f7218d51a536dd0c41b15f9cd799b488f5a49376884783",
+      "studies": [
+        "ablation",
+        "deployment"
+      ]
+    },
+    {
+      "path": "ext08_native_only_preflight_v2/RUNTIME_DISK_INVENTORY.json",
+      "sha256": "cda9044312122c072d0564f4bd874be39cb75ac868f8ac34980b0c86e18f0728",
+      "studies": [
+        "deployment"
+      ]
+    },
+    {
+      "path": "ext08_native_only_preflight_v2/EXT08_SEED_ASSIGNMENTS_V2.jsonl",
+      "sha256": "7d80971469b2e3398b24fe6c9b706d63972d8ae1343929fc8b3fd57c2620b2f7",
+      "studies": [
+        "deployment"
+      ]
+    }
+  ],
+  "historical_audit_only": {
+    "path": "EXT08_TECHNICAL_AMENDMENT_06_EVIDENCE.json",
+    "sha256": "f91e3f91d8357e3a678b83f92c974fc527121e7f018510cd97ace58e839428f6",
+    "studies": [
+      "historical audit"
+    ]
+  },
+  "llama_py": {
+    "sha256": "fb04902caa0ee11f135f77467c9864052a54f9a6b3ec092c22711d3cc33c1465",
+    "ablation_realpath": "/home/pi/local_ai_project/venv/lib/python3.13/site-packages/llama_cpp/llama.py"
+  }
+}

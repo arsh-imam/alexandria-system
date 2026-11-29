@@ -10,6 +10,8 @@ python3 paper/reproduce.py
 
 The numerical check uses Python 3.8+ and its standard library, works offline, and reads only the small files in this directory. No archive download, model, API key, or Raspberry Pi is required. It prints the arm scores, paired differences, empirical composition ranges and device measurements. Success ends with `PASS: all 36 frozen composition ranges and their point estimates match.`
 
+To inspect the code that generated the answers on the Pi, see the [original generation code and source checks](replay/README.md). The guide separates what can be checked from this checkout from what requires the original inputs and hardware.
+
 To draw Figures 2 and 3, install Matplotlib in your plotting environment and run `python3 paper/reproduce.py --figures plots`. The output files are `plots/source_effects.pdf` and `plots/paired_latency.pdf`. Figure 1 is a schematic.
 
 | Paper question | What the code compares | Where to look |
@@ -31,7 +33,7 @@ The ablation study and the deployment follow-up each used 200 PopQA and 200 Enti
 
 ## Which level of reproduction do you need?
 
-These files let anyone recompute the primary numerical results in Tables II–IV and Figures 2–3. The separate numerical supplement for authorized review also includes the finer-grained outcome matrices, missing-label and disagreement checks, and further analyses. Independent answer rescoring requires raw answer and reference records; attribution to retrieved evidence additionally requires the actual prompts and passages. These records and the instrumented experiment harness are not part of this public analysis package.
+These files let anyone recompute the primary numerical results in Tables II–IV and Figures 2–3. The separate numerical supplement for authorized review also includes the finer-grained outcome matrices, missing-label and disagreement checks, and further analyses. Independent answer rescoring requires raw answer and reference records; attribution to retrieved evidence additionally requires the actual prompts and passages. The raw records are not distributed here. The [generation code](replay/README.md) is public; running it requires separate generation inputs, the provisioned runtime and the device.
 
 The [runtime installation](../README.md#install) and its verification gates test the shipped implementation and artifacts. Running the installer or the older [system evaluation](../evaluation/README.md) does not replay the paper's two study protocols. Neither a successful numerical check nor a runtime gate constitutes a new hardware measurement or a human evaluation.
 
