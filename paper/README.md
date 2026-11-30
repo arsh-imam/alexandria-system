@@ -67,3 +67,7 @@ The manuscript's separate V3 numerical review kit and the D14.9 final evaluation
 ## Further post-outcome sensitivity
 
 See [question-level statistics, cross-protocol comparisons, logical storage and archived timing associations](reviewer_sensitivity/README.md). These are secondary diagnostics, with explicit limitations and optional authorized-input reconstruction. The lightweight verifier includes the public checks.
+
+## Popularity and timing diagnostics
+
+The [post-outcome popularity and timing module](popularity_timing/README.md) provides absolute source-specific arm scores, retrospective popularity-quartile comparisons, storage accounting, stage-timing summaries and prompt/zone associations with the latency tail. Public verification checks aggregate consistency; the authorized report check verifies the exact archived summary. Neither is a controlled pooling or timing experiment.
