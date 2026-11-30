@@ -2,7 +2,7 @@
 
 **Paper:** *ALEXANDRIA: A Paired Comparison of Hybrid and Native-Only Retrieval for Offline Question Answering on a Raspberry Pi 5*, Syed Arsh Imam.
 
-From the repository root, on a laptop or Pi:
+For all lightweight checks, run `python3 paper/verify_all.py` from the repository root. For the primary numerical results alone, on a laptop or Pi:
 
 ```sh
 python3 paper/reproduce.py
@@ -33,7 +33,7 @@ The ablation study and the deployment follow-up each used 200 PopQA and 200 Enti
 
 ## Which level of reproduction do you need?
 
-These files let anyone recompute the primary numerical results in Tables II–IV and Figures 2–3. The separate numerical supplement for authorized review also includes the finer-grained outcome matrices, missing-label and disagreement checks, and further analyses. Independent answer rescoring requires raw answer and reference records; attribution to retrieved evidence additionally requires the actual prompts and passages. The raw records are not distributed here. The [generation code](replay/README.md) is public; running it requires separate generation inputs, the provisioned runtime and the device.
+These files let anyone recompute the primary numerical results in Tables II–IV and Figures 2–3. The separate numerical supplement for authorized review also includes the finer-grained outcome matrices, missing-label and disagreement checks, and further analyses. Independent answer rescoring requires raw answer and reference records; lexical exposure reconstruction additionally requires the actual prompts and passages. The private archived rescoring audit checked 9,600 answers and 19,200 deterministic values without mismatches; see [authorized rescoring](rescoring/README.md). The raw records are not distributed here. The [generation code](replay/README.md) is public; running it requires separate generation inputs, the provisioned runtime and the device.
 
 The [runtime installation](../README.md#install) and its verification gates test the shipped implementation and artifacts. Running the installer or the older [system evaluation](../evaluation/README.md) does not replay the paper's two study protocols. Neither a successful numerical check nor a runtime gate constitutes a new hardware measurement or a human evaluation.
 
@@ -46,3 +46,12 @@ If you already have the original generation scripts on a Pi, `python3 paper/chec
 Run `python3 paper/passage_sources/summarize.py` to reproduce supplementary Table S29c and its benchmark and discordance breakdowns. The [aggregate file](passage_sources/selected_sources.json) contains counts only. Counts refer to selected passage slots, including repeats across runs; they do not identify what evidence caused an answer or how a different index would perform. The archive search and the auxiliary index have separate denominators.
 
 The script optionally accepts `--matrix /path/to/ext08/matrix.jsonl` from the separate numerical review kit. That check reconciles slot totals by retrieval method, native-source groups and availability; the matrix does not independently identify the collections behind auxiliary slots. The [original-record extraction script](audit_recorded_passages.py) checks the frozen ledger and generation-record digests before counting selected passages by recorded collection and retrieval method. With access to the original Pi records, run that script from the original `alex_eval` directory with `--output /path/to/new/selected_sources.json` to regenerate the aggregate. Neither step runs models or requires human judgments.
+
+## Additional archived evidence
+
+- [Study design and limits](METHODS.md): populations, endpoints, controls and scope.
+- [Post-outcome deployment diagnostics](diagnostics/README.md): prompt exposure, paired disagreements, collection-specific exposure, missingness and repeatability.
+- [Instrumentation correction](diagnostics/instrumentation.md): stale candidate-pool diagnostics in nine empty retrievals; original source and resource ledger retained.
+- [Authorized rescoring](rescoring/README.md): exact input identities and offline score-checking command.
+
+The public checks operate on aggregate exports. They do not rescore omitted raw answers or repeat hardware measurements. The new diagnostics are separately identified post-outcome analyses, not new generation runs. The existing version DOI refers to the earlier software release; cite the exact Git revision used for this paper-specific artifact.
