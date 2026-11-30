@@ -7,7 +7,7 @@ import sys
 ROOT=Path(__file__).resolve().parent.parent
 CHECKS=("paper/reproduce.py","paper/replay/prepare.py",
         "paper/passage_sources/summarize.py","paper/diagnostics/verify.py",
-        "paper/sensitivity.py",
+        "paper/sensitivity.py","paper/reviewer_sensitivity/verify.py",
         "paper/rescoring/rescore.py --self-test")
 def main():
     for entry in CHECKS:

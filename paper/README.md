@@ -63,3 +63,7 @@ Run `python3 paper/sensitivity.py` to reproduce the 24 within-source eligible-co
 ## Evidence available for authorized review
 
 The manuscript's separate V3 numerical review kit and the D14.9 final evaluation handoff are not public downloads from this repository. The latter is identified by SHA-256 `66e339637c1c29874d7f33c0ff3756c29a598571d96b75443b841bad0afb5d38`; its standalone verifier checks exported diagnostic rows and archived audit reports. The raw generation records, original reference manifests, scoring sources, and judge request/response records are separate restricted inputs. Ask the manuscript authors through the review channel for authorized access, subject to rights and privacy review. Public aggregate verification requires none of those files. See the [rescore instructions](rescoring/README.md) and [generation input map](replay/files.json) for exact required identities. Do not infer public availability of private inputs from a hash.
+
+## Further post-outcome sensitivity
+
+See [question-level statistics, cross-protocol comparisons, logical storage and archived timing associations](reviewer_sensitivity/README.md). These are secondary diagnostics, with explicit limitations and optional authorized-input reconstruction. The lightweight verifier includes the public checks.
