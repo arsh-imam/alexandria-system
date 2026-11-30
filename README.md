@@ -10,9 +10,9 @@ query. The remaining six contributed passages to the **2,028,337-passage**
 pre-built index but are not opened by the deep retriever. Normal operation has no
 network dependency after provisioning.
 
-## Reproduce the paired hybrid versus native-only paper
+## Reviewer quick start: reproduce the paired hybrid versus native-only paper
 
-[Reviewer guide and numerical data](paper/README.md) · From the clone, run **`python3 paper/reproduce.py`**. This recalculates the primary benchmark, storage and timing comparisons on an ordinary computer. No models, archives, API keys or Pi are needed. Use the installer below only to run the shipped assistant itself.
+[Reviewer guide and numerical data](paper/README.md) · From the clone, run **`python3 paper/verify_all.py`** for the complete lightweight checks: primary numerical results, generation source hashes, collection counts, post-outcome diagnostic aggregates and synthetic scorer tests. No models, archives, API keys or Pi are needed. For just Tables II–IV, use `python3 paper/reproduce.py`. Use the installer below only to run the shipped assistant itself. The [authorized archived-data workflow](paper/rescoring/README.md) is separate.
 
 The runtime in this repository is the **frozen system implementation**. The twelve modules in
 `src/` are byte-identical to the ones under test; `manifests/code_hashes.tsv`
