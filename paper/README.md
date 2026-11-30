@@ -40,3 +40,9 @@ The [runtime installation](../README.md#install) and its verification gates test
 ## Checking source versions on an existing Pi
 
 If you already have the original generation scripts on a Pi, `python3 paper/check_replay_sources.py` checks locally available Python files against the two generation manifests. Supply project directories as positional arguments to override its default search locations. No network, inference or disk writes are needed. Missing files are listed and produce a nonzero exit. With the optional `--collect` flag, the checker creates a local, private ZIP containing only exact matches. It uploads nothing. A complete match covers these 16 source versions only; it does not verify the model, environment, datasets, or execution of the experiment.
+
+## Optional checks using the original local records
+
+[Recorded passage sources and answer audit preparation](audit_recorded_passages.py) is for the custodian of the original paired deployment records. From the original `alex_eval` directory run `python3 /path/to/audit_recorded_passages.py --output ~/selected_sources.json`. It verifies the frozen outcome ledger and generation record set, then counts selected passage slots by collection, retrieval method, benchmark and paired containment category. Missing and unrecognized labels are accounted for. Source selection alone cannot establish which passage supported an answer. The default export contains counts, no questions or answers.
+
+Optionally add `--private-human-kit /path/to/new-private-directory` to prepare unscored, arm-blinded answers and a phased rubric (100 discordant pairs and 40 stratified concordant pairs). The private prompts, references and arm key are separate from the blinded answers. Preparing materials is not a human evaluation. The public numerical reproduction command does not require this script or the raw records.
