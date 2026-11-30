@@ -1,0 +1,721 @@
+{
+  "generation_record_set_sha256": "5eec41f8bc4c5d438b16f163764ad24fb7850c5b3492f22eba8a11179a4c8780",
+  "outcome_ledger_sha256": "2de1b1559cdfd85831e2c0b95cc2fcdf0469695f07fc811afc9e07be22d00d54",
+  "unit": "one selected slot; the same passage can occur more than once; counts do not establish answer support",
+  "availability": [
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 296
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 296
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 273
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 273
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 13
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 13
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 18
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 18
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 345
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 345
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 186
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 186
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 53
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 53
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "selected_list_status": "observed",
+      "count": 16
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "native_only",
+      "selected_list_status": "observed",
+      "count": 16
+    }
+  ],
+  "slots": [
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 102
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikiquote",
+      "count": 9
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikivoyage",
+      "count": 12
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 78
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 6
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wiktionary",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 53
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikiquote",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikivoyage",
+      "count": 9
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "other_native",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 610
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "other_native",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_negative",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 864
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikibooks",
+      "count": 12
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 39
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikiquote",
+      "count": 9
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikivoyage",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 60
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 6
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikivoyage",
+      "count": 6
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 15
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 669
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "both_positive",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 816
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 9
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 1
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 26
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "hybrid_only",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 39
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 12
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 12
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 3
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 27
+    },
+    {
+      "benchmark": "EntityQuestions",
+      "containment_category": "native_only",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 54
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikibooks",
+      "count": 9
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikinews",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 293
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikiquote",
+      "count": 33
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikivoyage",
+      "count": 12
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 48
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 5
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikivoyage",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 42
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikiquote",
+      "count": 9
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "other_native",
+      "count": 12
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 566
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_negative",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 1035
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 61
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikiquote",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikivoyage",
+      "count": 21
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 44
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikivoyage",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 9
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikiquote",
+      "count": 8
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikivoyage",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 397
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "both_positive",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 558
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikibooks",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 51
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikivoyage",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 10
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikivoyage",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 6
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikiquote",
+      "count": 9
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 62
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "hybrid_only",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 159
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_bm25",
+      "collection": "wikipedia",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikipedia",
+      "count": 3
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_title",
+      "collection": "wikiquote",
+      "count": 1
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikipedia",
+      "count": 12
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikiquote",
+      "count": 1
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "aux_vector",
+      "collection": "wikivoyage",
+      "count": 15
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "full",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 13
+    },
+    {
+      "benchmark": "PopQA",
+      "containment_category": "native_only",
+      "arm": "native_only",
+      "retrieval_method": "native",
+      "collection": "wikipedia",
+      "count": 39
+    }
+  ]
+}
