@@ -1,0 +1,25 @@
+name: Reviewer numerical checks
+on:
+  push:
+    branches: [main, paper-reviewer-artifact]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Numerical and source checks (no model downloads)
+        run: python3 paper/verify_all.py
