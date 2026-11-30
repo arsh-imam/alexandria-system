@@ -88,7 +88,14 @@ def main():
     d["raw_rescore"]=[{"study":r["study"],"records":r["records_verified"],"checks":r["deterministic_values_checked"],
       "record_set":r["record_set_sha256"],"manifest":r["manifest_sha256"],"matrix":r["matrix_sha256"],
       "scorer":r["normalizer_source_sha256"],"mismatch_counts":r["mismatch_counts"]} for r in sorted(audit,key=lambda r:r["study"])]
-    require(d==expected,"Export differs from public aggregate snapshot")
+    if d != expected:
+        # Report only aggregate field names and values, never private input rows.
+        for k in sorted(set(d) | set(expected)):
+            if d.get(k) != expected.get(k):
+                print("Aggregate mismatch:", k)
+                print("  regenerated:", json.dumps(d.get(k), sort_keys=True))
+                print("  published:  ", json.dumps(expected.get(k), sort_keys=True))
+        raise ValueError("Export differs from public aggregate snapshot")
     if args.output:
         with args.output.open("x",encoding="utf-8") as f:
             json.dump(d,f,indent=2,sort_keys=True); f.write("\n")

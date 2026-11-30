@@ -286,8 +286,8 @@
     "affected_questions": 3,
     "stale_values_per_replicate": [
       44,
-      28,
-      30
+      30,
+      28
     ],
     "full_original_sum": 70149,
     "native_original_sum": 28320,
