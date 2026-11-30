@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "provenance": {
+    "archived_diagnostics_zip": "a47874f9116c90f00ff86842b6e86b6d543db957aeb8ef356df2ba33e7b9ba6c",
+    "crosscheck_json": "e407044d252634c72f364d742a2cd9bd732c99ef71915002411aa03b356e6451",
+    "deep_archival_zip": "b07e376b46ea6025b769be2c7de86d022b42ba970c1dfd43f2bff0730cf7383e",
+    "final_handoff_zip": "66e339637c1c29874d7f33c0ff3756c29a598571d96b75443b841bad0afb5d38",
+    "resource_ledger": "88cb6f90c863cc837eaabaa43dee0f64a199071954ff2e405ee01eca2cc10a8a",
+    "native_retriever": "5f3a9f484678ad56557783faf85c217d872898e9aa4355e467ea3f3d28c453f1"
+  },
+  "stages": [
+    "emitted",
+    "filtered",
+    "selected",
+    "prompt",
+    "containment"
+  ],
+  "funnel": {
+    "PopQA": {
+      "full": [
+        [
+          372,
+          600
+        ],
+        [
+          351,
+          600
+        ],
+        [
+          297,
+          600
+        ],
+        [
+          297,
+          600
+        ],
+        [
+          239,
+          600
+        ]
+      ],
+      "native_only": [
+        [
+          276,
+          597
+        ],
+        [
+          273,
+          597
+        ],
+        [
+          237,
+          600
+        ],
+        [
+          234,
+          600
+        ],
+        [
+          202,
+          600
+        ]
+      ]
+    },
+    "EntityQuestions": {
+      "full": [
+        [
+          447,
+          600
+        ],
+        [
+          438,
+          600
+        ],
+        [
+          333,
+          600
+        ],
+        [
+          318,
+          600
+        ],
+        [
+          286,
+          600
+        ]
+      ],
+      "native_only": [
+        [
+          393,
+          594
+        ],
+        [
+          387,
+          594
+        ],
+        [
+          327,
+          600
+        ],
+        [
+          306,
+          600
+        ],
+        [
+          291,
+          600
+        ]
+      ]
+    }
+  },
+  "categories": [
+    "full_only",
+    "native_only",
+    "both_positive",
+    "both_negative"
+  ],
+  "prompt_by_answer": {
+    "PopQA": [
+      [
+        33,
+        3,
+        14,
+        3
+      ],
+      [
+        6,
+        0,
+        4,
+        6
+      ],
+      [
+        15,
+        0,
+        171,
+        0
+      ],
+      [
+        15,
+        3,
+        39,
+        288
+      ]
+    ],
+    "EntityQuestions": [
+      [
+        6,
+        0,
+        6,
+        1
+      ],
+      [
+        0,
+        6,
+        9,
+        3
+      ],
+      [
+        12,
+        3,
+        249,
+        9
+      ],
+      [
+        6,
+        3,
+        30,
+        257
+      ]
+    ]
+  },
+  "zones": [
+    "grounded",
+    "tentative",
+    "unverified"
+  ],
+  "zone_full_by_native": [
+    [
+      960,
+      42,
+      57
+    ],
+    [
+      9,
+      51,
+      24
+    ],
+    [
+      0,
+      0,
+      57
+    ]
+  ],
+  "exclusive_columns": [
+    "pairs",
+    "nonwiki_prompt_alias_n",
+    "exclusive_nonwiki_prompt_n",
+    "exclusive_and_native_prompt_negative_n"
+  ],
+  "exclusive": {
+    "all": {
+      "all": [
+        1200,
+        66,
+        18,
+        15
+      ],
+      "full_only": [
+        66,
+        15,
+        12,
+        12
+      ],
+      "native_only": [
+        34,
+        4,
+        3,
+        3
+      ],
+      "both_positive": [
+        459,
+        44,
+        3,
+        0
+      ],
+      "both_negative": [
+        641,
+        3,
+        0,
+        0
+      ]
+    },
+    "PopQA": {
+      "all": [
+        600,
+        45,
+        18,
+        15
+      ],
+      "full_only": [
+        53,
+        15,
+        12,
+        12
+      ],
+      "native_only": [
+        16,
+        4,
+        3,
+        3
+      ]
+    },
+    "EntityQuestions": {
+      "all": [
+        600,
+        21,
+        0,
+        0
+      ],
+      "full_only": [
+        13,
+        0,
+        0,
+        0
+      ],
+      "native_only": [
+        18,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "rerun": {
+    "pairs": 1200,
+    "same_selected_passages": 1200,
+    "same_prompt": 1200,
+    "same_zone": 1200,
+    "same_temperature": 1200,
+    "seeds_available": 1200,
+    "same_requested_seed": 0
+  },
+  "pool": {
+    "n_per_arm": 1200,
+    "affected_observations": 9,
+    "affected_questions": 3,
+    "stale_values_per_replicate": [
+      44,
+      28,
+      30
+    ],
+    "full_original_sum": 70149,
+    "native_original_sum": 28320,
+    "affected_observed_reranker_pairs": 0,
+    "affected_emitted_windows": 0
+  },
+  "raw_rescore": [
+    {
+      "study": "EXT06",
+      "records": 3600,
+      "checks": 7200,
+      "record_set": "84227135cf1d8c659f1b77912eaedfa6b9d5d15fb6a23d13334d9d38300311b9",
+      "manifest": "93c23c3d5a18853c80afc06c4fe198a080288759861b1b640905eb031ff39a69",
+      "matrix": "2b6e65d29694beb5ca2fb020624f95ab44a224932daa521833e332c9f3d581e2",
+      "scorer": "7c5273692bbc337b1cb582e5ffc95b1d9a8d71f00a635d030f9710a4362338cc",
+      "mismatch_counts": {}
+    },
+    {
+      "study": "EXT07",
+      "records": 3600,
+      "checks": 7200,
+      "record_set": "6c56d24c913ad5e3212c98e33e04955a4878cdf2e44ea9fdd79882487be8a595",
+      "manifest": "bf197122d3f81bef71f7218d51a536dd0c41b15f9cd799b488f5a49376884783",
+      "matrix": "cc508ff5581e6cb9e4139432f5b3ab7a08f33392e53fadc0f8ae647224dc58f3",
+      "scorer": "e47906d230e6dce7da6deb871c0fcc7b65d35a8bca30167a3348d07091411ab4",
+      "mismatch_counts": {}
+    },
+    {
+      "study": "EXT08",
+      "records": 2400,
+      "checks": 4800,
+      "record_set": "5eec41f8bc4c5d438b16f163764ad24fb7850c5b3492f22eba8a11179a4c8780",
+      "manifest": "bf197122d3f81bef71f7218d51a536dd0c41b15f9cd799b488f5a49376884783",
+      "matrix": "2de1b1559cdfd85831e2c0b95cc2fcdf0469695f07fc811afc9e07be22d00d54",
+      "scorer": "caa9575afd003b842c8c27c95109d72a6e7d837d9b69c53d593210be62101fba",
+      "mismatch_counts": {}
+    }
+  ]
+}
