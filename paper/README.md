@@ -55,3 +55,11 @@ The script optionally accepts `--matrix /path/to/ext08/matrix.jsonl` from the se
 - [Authorized rescoring](rescoring/README.md): exact input identities and offline score-checking command.
 
 The public checks operate on aggregate exports. They do not rescore omitted raw answers or repeat hardware measurements. The new diagnostics are separately identified post-outcome analyses, not new generation runs. The existing version DOI refers to the earlier software release; cite the exact Git revision used for this paper-specific artifact.
+
+## Composition sensitivity (supplement S12)
+
+Run `python3 paper/sensitivity.py` to reproduce the 24 within-source eligible-composition estimates and five benchmark-mixture scenarios (four endpoints each). The allocation counts in [sensitivity.json](sensitivity.json) are transcribed from Table S33 of Draft 14.9; the script joins them to the existing public per-stratum paired differences. The private ordered allocation table is retained separately. This reproduces stratum aggregation, not the independent private inverse-probability arm calculation or the historical eligibility audit. The scenarios do not estimate a live workload.
+
+## Evidence available for authorized review
+
+The manuscript's separate V3 numerical review kit and the D14.9 final evaluation handoff are not public downloads from this repository. The latter is identified by SHA-256 `66e339637c1c29874d7f33c0ff3756c29a598571d96b75443b841bad0afb5d38`; its standalone verifier checks exported diagnostic rows and archived audit reports. The raw generation records, original reference manifests, scoring sources, and judge request/response records are separate restricted inputs. Ask the manuscript authors through the review channel for authorized access, subject to rights and privacy review. Public aggregate verification requires none of those files. See the [rescore instructions](rescoring/README.md) and [generation input map](replay/files.json) for exact required identities. Do not infer public availability of private inputs from a hash.
