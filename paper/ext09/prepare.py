@@ -22,16 +22,17 @@ def verify_inputs():
     llama=Path(importlib.util.find_spec("llama_cpp").origin).parent/"llama.py"
     require(digest(llama)==pins["llama_py"]["sha256"],"llama.py differs from original experiment")
     require(digest(MANIFEST)==OLD_ID,"original question manifest hash")
-    oldhashes=(OLD/"SHA256_MANIFEST.json").read_text()
-    for p in (REGISTRY,OLD/"SOURCE_DATASET_IDENTITIES.json"):
-        require(digest(p) in oldhashes,"prior selection audit hash missing/mismatch: "+p.name)
+    require(digest(REGISTRY)=="4bcec4237770c2b73192f19cc5062ac6a5e02d5418c08b346fff063472bf4d23","prior exclusion registry digest")
+    oldhashes={x["path"]:x["sha256"] for x in read(OLD/"SHA256_MANIFEST.json")["files"]}
+    require(digest(OLD/"SOURCE_DATASET_IDENTITIES.json")==oldhashes["SOURCE_DATASET_IDENTITIES.json"],"prior source identity digest")
     dataset_files=[DATA/"popqa.json"]+sorted((DATA/"entityquestions/dataset/test").glob("*.test.json"))
-    identities=(OLD/"SOURCE_DATASET_IDENTITIES.json").read_text()
+    identities=read(OLD/"SOURCE_DATASET_IDENTITIES.json")
+    source_pins={x["path"]:x["sha256"] for x in [identities["popqa"]]+identities["entityquestions_test"]["files"]}
     ds={}
     for p in dataset_files:
         h=digest(p)
         # Old identity may use MD5 for a source file; retain new SHA-256.
-        require(h in identities or digest(p,"md5") in identities,
+        require(h==source_pins.get(str(p)),
                 "cannot reconcile source dataset with earlier identity: "+p.name)
         ds[str(p)]={"size":p.stat().st_size,"sha256":h}
     require(len(dataset_files)==25,"expected 24 EntityQuestions files and PopQA")
@@ -58,7 +59,7 @@ def exposure_scan(known):
     # recognized IDs in local uncompressed records/manifests/logs.
     # Do not treat the full source datasets or all-row eligibility registry
     # as evidence of evaluation.
-    pat=re.compile(rb"(?<![A-Za-z0-9_-])(?:popqa-\d+|eq-P\d+-\d+)(?![A-Za-z0-9_-])",re.I)
+    pat=re.compile(rb"(?<![A-Za-z0-9])(?:popqa-\d+|eq-P\d+-\d+)(?![0-9])",re.I)
     by_lower={q.lower():q for q in known}
     exposed=set(); scan=[]; skipped=[]
     skipdirs={".git","venv",".venv","__pycache__","eval_datasets","models","node_modules"}
@@ -78,7 +79,7 @@ def exposure_scan(known):
                 ids={by_lower[m.group().decode().lower()] for m in pat.finditer(b) if m.group().decode().lower() in by_lower}
                 # A duplicate full-corpus eligibility registry must not mark
                 # every source row as historically queried.
-                if n==REGISTRY.stat().st_size and hashlib.sha256(b).hexdigest()==digest(REGISTRY):
+                if n==REGISTRY.stat().st_size and hashlib.sha256(b).hexdigest()=="4bcec4237770c2b73192f19cc5062ac6a5e02d5418c08b346fff063472bf4d23":
                     continue
                 exposed.update(ids)
                 if ids:scan.append({"path":str(p.relative_to(HISTORY.parent)),"sha256":hashlib.sha256(b).hexdigest(),"recognized_ids":len(ids)})
@@ -100,25 +101,18 @@ def select():
         require(s["source"]==r["source"] and s["question"].strip()==r["question"].strip() and list(s["answers"])==list(r["answers"]),
                 "old manifest/source crosswalk mismatch")
     reg=list(rows(REGISTRY))
-    require(len(reg)==len(by),"eligibility registry must contain every canonical item")
-    # Use exact registry identifiers and flag, validated against both frozen
-    # source totals and every selected prior question.
-    ids=[str(r.get("qid",r.get("source_id",""))) for r in reg]
-    require(len(set(ids))==len(ids) and set(ids)==set(by),"registry ID coverage/schema mismatch")
-    options=[]
-    for flag in ("eligible","is_eligible"):
-        if all(type(r.get(flag)) is bool for r in reg):
-            options.append({q for q,r in zip(ids,reg) if r[flag]})
-    if all(isinstance(r.get("exclusion_reasons"),list) for r in reg):
-        options.append({q for q,r in zip(ids,reg) if not r["exclusion_reasons"]})
-    options=[v for v in options if Counter(by[q]["source"] for q in v)=={"PopQA":10418,"EntityQuestions":20678} and all(r["qid"] in v for r in prev)]
-    require(bool(options) and all(v==options[0] for v in options),"earlier eligibility flag not uniquely verified")
-    eligible=options[0]
+    # EXT07 registry contains excluded rows ONLY (confirmed on the Pi).
+    ids=[str(r["qid"]) for r in reg]
+    require(len(reg)==5246 and len(set(ids))==len(ids) and set(ids)<=set(by),"exclusion registry coverage")
+    require(all(r["source"]==by[r["qid"]]["source"] and isinstance(r["exclusion_reasons"],list) and r["exclusion_reasons"] for r in reg),"exclusion registry row validity")
+    require(Counter(r["source"] for r in reg)=={"PopQA":3849,"EntityQuestions":1397},"exclusion registry margins")
+    eligible=set(by)-set(ids)
+    require(Counter(by[q]["source"] for q in eligible)=={"PopQA":10418,"EntityQuestions":20678} and all(r["qid"] in eligible for r in prev),"prior eligibility margins")
     exposed,scanned,skipped=exposure_scan(by)
     exposed.update(r["qid"] for r in prev)
     # The older audit already handles pre-freeze duplication. Increment it
     # against all recognized previously exposed eligible rows.
-    historical=[by[q] for q in exposed&eligible]
+    historical=[by[q] for q in exposed|set(ids)]
     historical_questions={norm(r["question"]) for r in historical}|{norm(q) for q in SMOKE}
     historical_facts={fact(r) for r in historical if r["source"]=="PopQA"}
     hist_eq=defaultdict(list)
