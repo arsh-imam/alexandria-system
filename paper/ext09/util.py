@@ -5,16 +5,16 @@ HERE=Path(__file__).resolve().parent
 REPO=HERE.parent.parent
 DATA=Path("/media/pi/KINGSTON/local_ai")
 HISTORY=Path.home()/"local_ai_project/alex_eval"
-WORK=DATA.parent/"ALEXANDRIA_EXT09_V1_PRIVATE"
+WORK=DATA.parent/"ALEXANDRIA_EXT09_B_PRIVATE"
 N=2028337
 BATCH=4
 SHARD=2048
 DIM=384
 SEED=20261203
-PROTOCOL="EXT09-POOLING-NATIVE-TITLE-FRESH-V1"
-ARMS=("H_original","H_mean","H_cls","N_original","N_title","N_expanded","closed_book")
-REPS=("R1","R2")
-NATIVE=ARMS[3:]
+PROTOCOL="EXT09-FOCUSED-POOLING-NATIVE-TITLE-FRESH-V1"
+ARMS=("H_mean","H_cls","N_original","N_title","closed_book")
+REPS=("R1",)
+NATIVE=ARMS[2:]
 SMOKE=("What is Raspberry Pi?", "Who wrote the novel Pride and Prejudice?")
 for p in (REPO/"src",REPO/"evaluation",REPO/"paper/replay/harness"):
     sys.path.insert(0,str(p))

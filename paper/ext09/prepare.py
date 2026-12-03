@@ -15,7 +15,7 @@ def eqkey(r): return (r["rel"],tuple(sorted(set(norm(x) for x in r["answers"])))
 def verify_inputs():
     require(DATA.is_dir() and os.path.ismount(DATA.parent),"external SSD not mounted")
     WORK.mkdir(parents=True,exist_ok=True);check_space()
-    require(mem_gib()>=4.0,"less than 4 GiB MemAvailable; close the live ALEXANDRIA app and other memory-heavy programs before running")
+    require(mem_gib()>=5.0,"less than 5 GiB MemAvailable; close the live ALEXANDRIA app and other memory-heavy programs before running")
     require(not (throttle()&1),"active undervoltage")
     subprocess.run([sys.executable,str(REPO/"paper/replay/prepare.py")],check=True)
     pins=read(REPO/"paper/replay/files.json")
@@ -177,11 +177,11 @@ def main():
     # Source bytes are pinned before any model/benchmark outcome.
     paths=list(HERE.glob("*.py"))+[HERE/"PROTOCOL.md"]
     sources={str(p.relative_to(REPO)):digest(p) for p in sorted(paths)}
-    z={"protocol":PROTOCOL,"seed":SEED,"arms":list(ARMS),"replicates":list(REPS),"order":{"R1":list(ARMS),"R2":list(reversed(ARMS))},
+    z={"protocol":PROTOCOL,"seed":SEED,"arms":list(ARMS),"replicates":list(REPS),"order":{"R1":rng("arm-order").sample(list(ARMS),len(ARMS))},
        "questions_sha256":digest(WORK/"questions.json"),"previous_questions_sha256":digest(WORK/"previous_questions.json"),
        "eligibility_audit_sha256":digest(WORK/"eligibility_audit.json"),"inputs":pins,"campaign_sources":sources,
        "git_commit":subprocess.check_output(["git","-C",str(REPO),"rev-parse","HEAD"],text=True).strip(),
-       "scope":"full-corpus mean/CLS exact and matched Annoy retrieval; 400 new audited questions x 7 arms x 2 reps; no human/API scoring",
+       "scope":"full-corpus mean/CLS exact and matched Annoy retrieval; 400 new audited questions x 5 arms x 1 rep; no human/API scoring",
        "created_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
     write(WORK/"FROZEN.json",z)
     (WORK/"FROZEN.sha256").write_text(digest(WORK/"FROZEN.json")+"\n")
