@@ -13,6 +13,8 @@ def check_native():
     for name in ("indexes","smoke_indexes","vectors"):
         p=WORK/name
         require(p.is_dir() and not any(p.iterdir()),"campaign auxiliary mask failed "+name)
+    mounts={line.split()[4] for line in Path("/proc/self/mountinfo").read_text().splitlines() if len(line.split())>4}
+    require(all(str(WORK/name) in mounts for name in ("indexes","smoke_indexes","vectors")),"campaign mask mountpoint missing")
     for line in Path("/proc/self/maps").read_text().splitlines():
         require(not any(str(WORK/name) in line for name in ("indexes","smoke_indexes","vectors")),"campaign auxiliary mapping")
     return r
@@ -31,6 +33,8 @@ def install_title(R,trace):
         spans.extend(m.group() for m in re.finditer(r"\b[A-Z][A-Za-z0-9'.\-]*",query) if m.group().lower() not in R.STOPWORDS)
         spans=list(dict.fromkeys(s.strip() for s in spans if s.strip()))[:3]
         hits=[];calls=[]
+        entry={"archive":name,"calls":calls,"original_paths":paths[:n_articles],"completed":False}
+        trace.append(entry)
         for span in spans:
             res=SuggestionSearcher(archive).suggest(span)
             vals=list(res.getResults(0,2))
@@ -40,7 +44,7 @@ def install_title(R,trace):
                 if p not in hits:hits.append(p)
         title=hits[:min(2,n_articles)]
         union=list(dict.fromkeys(title+paths))[:n_articles]
-        trace.append({"archive":name,"calls":calls,"original_paths":paths[:n_articles],"title_paths":title,"final_paths":union})
+        entry.update({"title_paths":title,"final_paths":union,"completed":True})
         return union
     R._ext09_title_union=add_title
     code=original.replace(needle,"        paths = _ext09_title_union(self, name, query, entry['archive'], paths, n_articles)\n"+needle)
@@ -69,6 +73,7 @@ def configure(arm,smoke,run_dir):
     I.log_query=log_query
     if arm=="N_title":install_title(R,titletrace)
     eng=M.ModelEngine()
+    eng._save_session=lambda:None # private record already stores messages and answer; no production sessions
     # All arms share original ordinary runtime decoding policy, including
     # policy-dependent temperature. Closed-book disables retrieval after load
     # and uses ordinary direct path with default temperature.
@@ -82,7 +87,8 @@ def configure(arm,smoke,run_dir):
         try:eng.load()
         finally:R.sqlite3.connect=orig_connect
     else:eng.load()
-    require(eng.retriever.ready and len(eng.retriever.registry.entries)==35,"runtime not ready or archive count mismatch")
+    require(eng.retriever.ready and eng.retriever.registry is not None and len(eng.retriever.registry.entries)==35,"runtime not ready or archive count mismatch")
+    if not native:require(eng.retriever.has_fts and eng.retriever.index.get_n_items()==(256 if smoke else N),"hybrid FTS/index coverage")
     if native:
         require(eng.retriever.index is None and eng.retriever.db is None and eng.retriever.embedder is None,"native runtime auxiliary objects")
         check_native()
@@ -107,6 +113,7 @@ def verify_record(r,q,i,arm,mode,frozen):
     require(r["protocol"]==PROTOCOL and r["frozen_sha256"]==frozen and r["arm"]==arm and r["mode"]==mode and r["index"]==i and r["qid"]==q["qid"] and r["question"]==q["question"].strip(),"record identity")
     require(r["seed"]==derive_seed(PROTOCOL,q["qid"],"R1",FINAL_ROLE),"record seed")
     require(r["seed_trace"][0]["requested_seed"]==r["seed"],"record seed trace")
+    require(not SeedController(None,PROTOCOL).verify_trace(r["seed_trace"],require_final=True),"sampler seed audit")
     require(len(r["seed_trace"])==1 and len(r["observer"]["completion_calls"])==1,"one completion")
     require(len(r["observer"]["search_calls"])==(0 if arm=="closed_book" else 1),"search invariant")
     require(r["answer_body"]==C.strip_footer(r["answer"]),"answer body")
@@ -125,6 +132,8 @@ def run(arm,smoke=False):
         verify_record(read(p),q,i,arm,mode,fh);done+=1
     require(len(list(rec_dir.glob("*.json")))==done,"non-prefix record state")
     if done==len(qs):
+        if not (run_dir/"COMPLETE.json").exists():
+            write(run_dir/"COMPLETE.json",{"records":len(qs),"frozen_sha256":fh,"native_isolation":check_native() if arm in NATIVE else None})
         log("ARM already complete",mode,arm);return
     require(mem_gib()>=4.5,"insufficient RAM before model load")
     cooldown()
@@ -159,7 +168,7 @@ def run(arm,smoke=False):
             if native:check_native()
             # A swallowed title search exception must not silently disable the arm.
             if arm=="N_title":
-                require(any(t["archive"]=="wikipedia" for t in titletrace),"title intervention not observed")
+                require(bool(titletrace) and all(t["completed"] for t in titletrace),"title intervention missing or failed")
             r={"protocol":PROTOCOL,"frozen_sha256":fh,"arm":arm,"mode":mode,"index":i,"qid":q["qid"],"question":question,
                "seed":derive_seed(PROTOCOL,q["qid"],"R1",FINAL_ROLE),"seed_trace":trace,
                "answer":answer,"answer_body":body,"answer_sha256":hashlib.sha256(answer.encode()).hexdigest(),

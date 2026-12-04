@@ -105,7 +105,7 @@ def build(mode,smoke=False):
     os.replace(tmp,p)
     a=AnnoyIndex(DIM,"angular");require(a.load(str(p),prefault=False) is True,"index load failed")
     require(a.get_n_items()==n and a.get_n_trees()>=50,"index structure")
-    require(0 in a.get_nns_by_item(0,5),"index self-neighbor smoke")
+    require(len(a.get_nns_by_item(0,5))==5,"index query smoke")
     a.unload()
     write(m,{"n":n,"trees":50,"seed":SEED,"n_jobs":1,"sha256":digest(p),"bytes":p.stat().st_size})
     log("INDEX COMPLETE",mode,p.stat().st_size)

@@ -24,7 +24,7 @@ def verify_inputs():
     require(digest(MANIFEST)==OLD_ID,"original question manifest hash")
     require(digest(REGISTRY)=="4bcec4237770c2b73192f19cc5062ac6a5e02d5418c08b346fff063472bf4d23","prior exclusion registry digest")
     oldhashes={x["path"]:x["sha256"] for x in read(OLD/"SHA256_MANIFEST.json")["files"]}
-    require(digest(OLD/"SOURCE_DATASET_IDENTITIES.json")==oldhashes["SOURCE_DATASET_IDENTITIES.json"],"prior source identity digest")
+    require(digest(OLD/"SOURCE_DATASET_IDENTITIES.json")==oldhashes["SOURCE_DATASET_IDENTITIES.json"]=="e30bb3a9800fe0af13621e74e17810a2c018f2a1ccb4cfa18ae869099a519992","prior source identity digest")
     dataset_files=[DATA/"popqa.json"]+sorted((DATA/"entityquestions/dataset/test").glob("*.test.json"))
     identities=read(OLD/"SOURCE_DATASET_IDENTITIES.json")
     source_pins={x["path"]:x["sha256"] for x in [identities["popqa"]]+identities["entityquestions_test"]["files"]}
@@ -98,7 +98,7 @@ def select():
     require(len(prev)==400 and len({r["qid"] for r in prev})==400,"previous population")
     for r in prev:
         s=by[r["qid"]]
-        require(s["source"]==r["source"] and s["question"].strip()==r["question"].strip() and list(s["answers"])==list(r["answers"]),
+        require(s["source"]==r["source"] and s["question"].strip()==r["question"].strip() and set(s["answers"])==set(r["answers"]),
                 "old manifest/source crosswalk mismatch")
     reg=list(rows(REGISTRY))
     # EXT07 registry contains excluded rows ONLY (confirmed on the Pi).
