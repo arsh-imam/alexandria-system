@@ -71,3 +71,7 @@ See [question-level statistics, cross-protocol comparisons, logical storage and 
 ## Popularity and timing diagnostics
 
 The [post-outcome popularity and timing module](popularity_timing/README.md) provides absolute source-specific arm scores, retrospective popularity-quartile comparisons, storage accounting, stage-timing summaries and prompt/zone associations with the latency tail. Public verification checks aggregate consistency; the authorized report check verifies the exact archived summary. Neither is a controlled pooling or timing experiment.
+
+## EXT09 controlled pooling and native title search
+
+The completed [EXT09 campaign](ext09/README.md) adds full-corpus matched pooling retrieval diagnostics and a five-arm, 400-question paired generation study. The lightweight public verifier checks aggregate counts and sign tests; the original report comparison requires authorized local input. No new private rows are included.
