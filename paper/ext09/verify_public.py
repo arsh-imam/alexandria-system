@@ -82,18 +82,18 @@ def compare(d,path):
         for k,rs in ms.items():
             for i,s in enumerate(d["sources"]):
                 x=rs[i];v=r["contrasts"][c][k][s]
-                require([v[j] for j in ("higher","lower","tied")]==x[:3],"contrast counts")
-                require(all(close(100*a,b) for a,b in zip(v["empirical_range"],x[3:])),"archived range")
-                require(close(v["exact_sign_p_unadjusted"],sign(*x[:2])),"sign p")
+                require([v[j] for j in ("higher","lower","tied")]==x[:3],f"contrast counts {c}/{k}/{s}")
+                require(all(close(100*a,b) for a,b in zip(v["empirical_range"],x[3:])),f"archived range {c}/{k}/{s}: report={[100*a for a in v['empirical_range']]} snapshot={x[3:]}")
+                require(close(v["exact_sign_p_unadjusted"],sign(*x[:2])),f"sign p {c}/{k}/{s}")
     for pop,ms in d["dense"].items():
         for m,rs in ms.items():
             for i,s in enumerate(d["sources"]):
                 v=r["dense"][pop][s][m]
-                require(all(close(v[f"alias_at_{k}"]*d["denominators"][i],x) for k,x in zip(d["dense_k"],rs[i])),"dense report")
+                require(all(close(v[f"alias_at_{k}"]*d["denominators"][i],x) for k,x in zip(d["dense_k"],rs[i])),f"dense report {pop}/{m}/{s}")
         for c,rs in d["dense_pairs"][pop].items():
             for i,s in enumerate(d["sources"]):
                 v=r["dense"][pop][s][c];x=rs[i]
-                require([v[k] for k in ("higher","lower","tied")]==x[:3] and close(v["mean_top15_overlap"],x[3]),"dense paired report")
+                require([v[k] for k in ("higher","lower","tied")]==x[:3] and close(v["mean_top15_overlap"],x[3]),f"dense paired report {pop}/{c}/{s}")
     require(r["pooling_build"]==d["pooling_build"],"pooling report")
     for s,v in d["eligibility_summary"].items():
         require(all(r["eligibility_summary"][s][k]==x for k,x in v.items()),"eligibility report")
