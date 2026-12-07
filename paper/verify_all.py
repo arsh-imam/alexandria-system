@@ -9,6 +9,7 @@ CHECKS=("paper/reproduce.py","paper/replay/prepare.py",
         "paper/passage_sources/summarize.py","paper/diagnostics/verify.py",
         "paper/sensitivity.py","paper/reviewer_sensitivity/verify.py",
         "paper/popularity_timing/verify.py",
+        "paper/ext09/verify_public.py",
         "paper/rescoring/rescore.py --self-test")
 def main():
     for entry in CHECKS:
