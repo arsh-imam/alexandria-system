@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "analysis": "EXT09-FINAL-ARCHIVAL-ANALYSIS-V1",
+  "provenance": {
+    "executed_commit": "5562afa7673b571d61e9e2671caae565da75e856",
+    "original_report_sha256": "0bfcb7b802e06e50866c2d3cc00e90ea8d16a52c653ba301c9bb03415c6c086d",
+    "original_freeze_sha256": "64ad7133a4727c374af3f175eaf0adef3b80d68bf3938f47d3d6f9ca5e96fd75",
+    "paper_handoff": {
+      "sha256": "09d1157daaa32025557620b04034051cebe12552fbc5169eef025a36457658b1",
+      "bytes": 66398,
+      "verified_members": 3
+    },
+    "private_audit": {
+      "sha256": "d974b90ecef8e73bc062955a274ec361b2cd00b6f3b37e067a4d8f3282823a5a",
+      "bytes": 128751938,
+      "verified_members": 2048
+    }
+  },
+  "integrity": {
+    "records_verified": 2000,
+    "answer_bodies_rescored": 2000,
+    "containment_and_f1_scores": 4000,
+    "new_model_calls": 0,
+    "new_retrieval_calls": 0,
+    "new_judge_calls": 0
+  },
+  "ann_recall_at15": {
+    "previous": {
+      "questions": 400,
+      "mean_neighbor_hits": 774,
+      "cls_neighbor_hits": 997
+    },
+    "fresh": {
+      "questions": 400,
+      "mean_neighbor_hits": 870,
+      "cls_neighbor_hits": 976
+    }
+  },
+  "cluster": {
+    "draws": 10000,
+    "seed": 20261208,
+    "source_clusters": {
+      "PopQA": 15,
+      "EntityQuestions": 23
+    },
+    "columns": [
+      "point_pp",
+      "cluster_range_low_pp",
+      "cluster_range_high_pp",
+      "leave_one_cluster_out_min_pp",
+      "leave_one_cluster_out_max_pp"
+    ],
+    "containment": {
+      "H_cls_minus_H_mean": [
+        -1.25,
+        -2.5568,
+        0.2525,
+        -1.5376,
+        -0.8247
+      ],
+      "N_title_minus_N_original": [
+        3,
+        -0.6603,
+        6.6654,
+        2.0236,
+        3.6739
+      ],
+      "H_cls_minus_N_title": [
+        -1.75,
+        -4.7644,
+        1.1905,
+        -2.4005,
+        -0.9286
+      ],
+      "H_mean_minus_N_original": [
+        2.5,
+        -0.7265,
+        5.293,
+        1.9643,
+        3.0561
+      ],
+      "H_mean_minus_closed_book": [
+        29.75,
+        24.257,
+        35.5128,
+        28.7143,
+        30.5612
+      ],
+      "H_cls_minus_closed_book": [
+        28.5,
+        23.2272,
+        34.3015,
+        27.6071,
+        29.2763
+      ],
+      "N_original_minus_closed_book": [
+        27.25,
+        21.6394,
+        33.2807,
+        26.3289,
+        28.4643
+      ],
+      "N_title_minus_closed_book": [
+        30.25,
+        24.4521,
+        36.5072,
+        28.5357,
+        31.2789
+      ]
+    }
+  }
+}
