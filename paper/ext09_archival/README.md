@@ -1,0 +1,15 @@
+# EXT09 final archival supplement
+
+Post-outcome analysis of saved EXT09 records (9 December 2026). No new inference, retrieval or judging. This compact public snapshot is derived from the author's successful terminal output and contains only headline aggregate counts and rounded cluster range values. The optional handoff comparison checks the original hash-pinned aggregate ZIP. It does not independently reconstruct raw answer scoring, nearest-neighbor rankings or resampling ranges.
+
+Run `python3 paper/ext09_archival/verify.py`, included in `paper/verify_all.py`. With the author's aggregate handoff use `python3 paper/ext09_archival/verify.py --handoff /path/to/ALEXANDRIA_D15_FINAL_ARCHIVAL_HANDOFF_V1.zip`. No private question IDs, answer texts, prompts, or passage IDs are published.
+
+## Findings
+
+Nearest-neighbor recall@15 is the number of common passage IDs in the archived approximate and same-pooling exact top-15 lists, divided by 15 per query, averaged over 400 queries per population. Mean/CLS: previous 12.90%/16.6167%; fresh 14.50%/16.2667%. This is not semantic relevance, alias exposure, or a new search-effort sweep.
+
+Cluster sensitivity is retrospective. Resample entire property (15 PopQA groups) or relation (23 EntityQuestions groups) clusters independently within source, with replacement and the observed number of groups. Within each source, use total sampled contrast sum divided by total sampled question count. Average the two source estimates equally. 10,000 draws, seeds 20261208 and 20261209, sorted endpoints at zero-based indices 250 and 9750. Leave-one-cluster-out omits one cluster and preserves equal source weights. All four retrieval-policy containment ranges include zero; no single omitted cluster reverses the four observed directions. All retrieval-versus-closed-book ranges are positive. These are descriptive sensitivity ranges, not population confidence intervals or evidence of equivalence.
+
+The author's offline archival pass hash-verified and rescored all 2,000 raw answer records using the executed scorer; checked original absolute summaries, paired points, direction counts, seed traces, prompt evidence, and sign tests. The original ranges are hash-preserved, not replayed in that pass. It created a private audit ZIP with 2,048 verified members (128,751,938 bytes), including questions, raw answers, prompts, seed traces, frozen scoring source, original manifests and offline verifier. The private package is not public; controlled access requires licensing and authorization review. Its standalone extraction/reconstruction check is distinct from member-hash verification. No independent factual correctness validation or hardware replay is claimed.
+
+The exact original executed revision and report remain unchanged. The new archival supplement does not amend the frozen study. No further experiments are implied. Remaining limitations include factual correctness, restricted workloads, one seed, unequal realized retrieval effort/coverage, untuned Annoy search budget, and uncontrolled cache/thermal comparisons.

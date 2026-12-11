@@ -75,3 +75,7 @@ The [post-outcome popularity and timing module](popularity_timing/README.md) pro
 ## EXT09 controlled pooling and native title search
 
 The completed [EXT09 campaign](ext09/README.md) adds full-corpus matched pooling retrieval diagnostics and a five-arm, 400-question paired generation study. The lightweight public verifier checks aggregate counts and sign tests; the original report comparison requires authorized local input. No new private rows are included.
+
+## EXT09 final archival supplement
+
+See [the post-outcome archival supplement](ext09_archival/README.md) for nearest-neighbor recall@15, relation/property-cluster sensitivity and the private audit boundary. Public checks verify headline arithmetic; authorized handoff comparison verifies the reported values against the original aggregate package.
